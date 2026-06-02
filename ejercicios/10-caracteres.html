@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>10 - Número de caracteres</title>
+</head>
+<body>
+  <h1>Número de caracteres</h1>
+  <label>Texto: <input type="text" id="texto" value=""></label><br>
+  <label>Caracter: <input type="text" id="caracter" value="" maxlength="1"></label><br>
+  <button onclick="ejecutar()">Contar</button>
+  <p id="resultado"></p>
+  <script>
+    function numeroDeCaracteres(str, caracter) {
+      let count = 0;
+      for (let i = 0; i < str.length; i++) {
+        if (str[i] === caracter) count++;
+      }
+      return count;
+    }
+    function ejecutar() {
+      const t = document.getElementById("texto").value;
+      const c = document.getElementById("caracter").value;
+      document.getElementById("resultado").textContent =
+        'El caracter "' + c + '" aparece ' + numeroDeCaracteres(t, c) + ' vez/veces';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>30 - Asteriscos en matriz</title>
+</head>
+<body>
+  <h1>Número de asteriscos en una matriz</h1>
+  <p>Matriz: [["*","a","*"], ["b","*","c"], ["d","e","*"]]</p>
+  <button onclick="ejecutar()">Contar</button>
+  <p id="resultado"></p>
+  <script>
+    function numAsteriscosMatriz(matriz) {
+      let count = 0;
+      for (let i = 0; i < matriz.length; i++) {
+        for (let j = 0; j < matriz[i].length; j++) {
+          if (matriz[i][j] === "*") count++;
+        }
+      }
+      return count;
+    }
+    function ejecutar() {
+      const m = [["*","a","*"], ["b","*","c"], ["d","e","*"]];
+      document.getElementById("resultado").textContent = "Asteriscos: " + numAsteriscosMatriz(m);
+    }
+  </script>
+</body>
+</html>

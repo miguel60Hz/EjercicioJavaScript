@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>02 - Calcular impuestos</title>
+</head>
+<body>
+  <h1>Calcular impuestos</h1>
+  <p>Si edad ≥ 18 e ingresos ≥ 1000, retorna 40% de ingresos</p>
+  <label>Edad: <input type="number" id="edad" value=""></label><br>
+  <label>Ingresos: <input type="number" id="ingresos" value=""></label><br>
+  <button onclick="calcular()">Calcular</button>
+  <p id="resultado"></p>
+  <script>
+    function calcularImpuestos(edad, ingresos) {
+      if (edad >= 18 && ingresos >= 1000) return ingresos * 0.4;
+      return 0;
+    }
+    function calcular() {
+      const e = +document.getElementById("edad").value;
+      const i = +document.getElementById("ingresos").value;
+      document.getElementById("resultado").textContent = "Impuesto: " + calcularImpuestos(e, i);
+    }
+  </script>
+</body>
+</html>

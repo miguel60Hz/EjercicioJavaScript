@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>28 - Palabras a números</title>
+</head>
+<body>
+  <h1>Traducir palabras a números</h1>
+  <label>Palabras (separadas por coma): <input type="text" id="palabras" value="cero,uno,dos,diez,tres"></label>
+  <button onclick="ejecutar()">Traducir</button>
+  <p id="resultado"></p>
+  <script>
+    function palabrasANumeros(arreglo) {
+      const numeros = { cero:0, uno:1, dos:2, tres:3, cuatro:4, cinco:5, seis:6, siete:7, ocho:8, nueve:9 };
+      const resultado = [];
+      for (let i = 0; i < arreglo.length; i++) {
+        resultado.push(numeros.hasOwnProperty(arreglo[i]) ? numeros[arreglo[i]] : -1);
+      }
+      return resultado;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("palabras").value.split(",");
+      document.getElementById("resultado").textContent = "[" + palabrasANumeros(arr) + "]";
+    }
+  </script>
+</body>
+</html>

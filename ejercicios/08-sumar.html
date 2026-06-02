@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>08 - Sumar rango</title>
+</head>
+<body>
+  <h1>Sumar rango de números</h1>
+  <label>Inicio: <input type="number" id="inicio" value=""></label>
+  <label>Fin: <input type="number" id="fin" value=""></label>
+  <button onclick="ejecutar()">Sumar</button>
+  <p id="resultado"></p>
+  <script>
+    function sumarRango(inicio, fin) {
+      let suma = 0;
+      for (let i = inicio; i <= fin; i++) suma += i;
+      return suma;
+    }
+    function ejecutar() {
+      const a = +document.getElementById("inicio").value;
+      const b = +document.getElementById("fin").value;
+      document.getElementById("resultado").textContent =
+        "Suma de " + a + " a " + b + ": " + sumarRango(a, b);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>18 - Número máximo</title>
+</head>
+<body>
+  <h1>Encontrar el número máximo</h1>
+  <label>Números (separados por coma): <input type="text" id="numeros" value=""></label>
+  <button onclick="ejecutar()">Max</button>
+  <p id="resultado"></p>
+  <script>
+    function max(arreglo) {
+      let maximo = arreglo[0];
+      for (let i = 1; i < arreglo.length; i++) {
+        if (arreglo[i] > maximo) maximo = arreglo[i];
+      }
+      return maximo;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("numeros").value.split(",").map(Number);
+      document.getElementById("resultado").textContent = "Máximo: " + max(arr);
+    }
+  </script>
+</body>
+</html>

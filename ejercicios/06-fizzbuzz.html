@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>06 - FizzBuzz</title>
+</head>
+<body>
+  <h1>FizzBuzz</h1>
+  <label>Número: <input type="number" id="numero" value=""></label>
+  <button onclick="ejecutar()">Evaluar</button>
+  <p id="resultado"></p>
+  <script>
+    function fizzBuzz(numero) {
+      if (numero % 3 === 0 && numero % 5 === 0) return "fizzbuzz";
+      if (numero % 3 === 0) return "fizz";
+      if (numero % 5 === 0) return "buzz";
+      return numero;
+    }
+    function ejecutar() {
+      const n = +document.getElementById("numero").value;
+      document.getElementById("resultado").textContent = fizzBuzz(n);
+    }
+  </script>
+</body>
+</html>

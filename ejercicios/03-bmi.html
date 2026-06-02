@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>03 - IMC</title>
+</head>
+<body>
+  <h1>Índice de Masa Corporal</h1>
+  <label>Peso (kg): <input type="number" id="peso" value="" step=""></label><br>
+  <label>Altura (m): <input type="number" id="altura" value="" step=""></label><br>
+  <button onclick="calcular()">Calcular IMC</button>
+  <p id="resultado"></p>
+  <script>
+    function bmi(peso, altura) {
+      const indice = peso / (altura * altura);
+      if (indice < 18.5) return "Bajo de peso";
+      if (indice < 25) return "Normal";
+      if (indice < 30) return "Sobrepeso";
+      return "Obeso";
+    }
+    function calcular() {
+      const p = +document.getElementById("peso").value;
+      const a = +document.getElementById("altura").value;
+      document.getElementById("resultado").textContent = bmi(p, a);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>11 - Sumar arreglo</title>
+</head>
+<body>
+  <h1>Sumar arreglo</h1>
+  <label>Números (separados por coma): <input type="text" id="numeros" value=""></label>
+  <button onclick="ejecutar()">Sumar</button>
+  <p id="resultado"></p>
+  <script>
+    function sumarArreglo(arreglo) {
+      let suma = 0;
+      for (let i = 0; i < arreglo.length; i++) suma += arreglo[i];
+      return suma;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("numeros").value.split(",").map(Number);
+      document.getElementById("resultado").textContent = "Suma: " + sumarArreglo(arr);
+    }
+  </script>
+</body>
+</html>

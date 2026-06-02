@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>21 - Números pares</title>
+</head>
+<body>
+  <h1>Encontrar números pares</h1>
+  <label>Números (separados por coma): <input type="text" id="numeros" value=""></label>
+  <button onclick="ejecutar()">Pares</button>
+  <p id="resultado"></p>
+  <script>
+    function pares(arreglo) {
+      const resultado = [];
+      for (let i = 0; i < arreglo.length; i++) {
+        if (arreglo[i] % 2 === 0) resultado.push(arreglo[i]);
+      }
+      return resultado;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("numeros").value.split(",").map(Number);
+      document.getElementById("resultado").textContent = "Pares: [" + pares(arr) + "]";
+    }
+  </script>
+</body>
+</html>

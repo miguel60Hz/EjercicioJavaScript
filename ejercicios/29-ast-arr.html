@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>29 - Asteriscos en arreglo</title>
+</head>
+<body>
+  <h1>Número de asteriscos en un arreglo</h1>
+  <label>Elementos (separados por coma): <input type="text" id="elementos" value=""></label>
+  <button onclick="ejecutar()">Contar</button>
+  <p id="resultado"></p>
+  <script>
+    function numAsteriscos(arreglo) {
+      let count = 0;
+      for (let i = 0; i < arreglo.length; i++) {
+        if (arreglo[i] === "*") count++;
+      }
+      return count;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("elementos").value.split(",");
+      document.getElementById("resultado").textContent = "Asteriscos: " + numAsteriscos(arr);
+    }
+  </script>
+</body>
+</html>

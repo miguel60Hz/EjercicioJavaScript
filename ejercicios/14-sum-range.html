@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>14 - Sumar arreglo entre el rango</title>
+</head>
+<body>
+  <h1>Sumar arreglo entre el rango</h1>
+  <label>Números (separados por coma): <input type="text" id="numeros" value=""></label><br>
+  <label>Posición inicial: <input type="number" id="inicio" value="1"></label><br>
+  <label>Posición final: <input type="number" id="fin" value="3"></label><br>
+  <button onclick="ejecutar()">Sumar</button>
+  <p id="resultado"></p>
+  <script>
+    function sumarArregloRango(arreglo, inicio, fin) {
+      let suma = 0;
+      for (let i = inicio; i <= fin; i++) suma += arreglo[i];
+      return suma;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("numeros").value.split(",").map(Number);
+      const a = +document.getElementById("inicio").value;
+      const b = +document.getElementById("fin").value;
+      document.getElementById("resultado").textContent =
+        "Suma de posición " + a + " a " + b + ": " + sumarArregloRango(arr, a, b);
+    }
+  </script>
+</body>
+</html>

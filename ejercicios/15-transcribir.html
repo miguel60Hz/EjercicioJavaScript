@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>15 - Transcribir ADN a ARN</title>
+</head>
+<body>
+  <h1>Transcribir ADN a ARN</h1>
+  <p>G→C, C→G, T→A, A→U</p>
+  <label>ADN: <input type="text" id="adn" value=""></label>
+  <button onclick="ejecutar()">Transcribir</button>
+  <p id="resultado"></p>
+  <script>
+    function transcribir(adn) {
+      let arn = "";
+      for (let i = 0; i < adn.length; i++) {
+        switch (adn[i]) {
+          case "G": arn += "C"; break;
+          case "C": arn += "G"; break;
+          case "T": arn += "A"; break;
+          case "A": arn += "U"; break;
+        }
+      }
+      return arn;
+    }
+    function ejecutar() {
+      const adn = document.getElementById("adn").value.toUpperCase();
+      document.getElementById("resultado").textContent = "ARN: " + transcribir(adn);
+    }
+  </script>
+</body>
+</html>

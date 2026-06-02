@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>25 - Terminan con S</title>
+</head>
+<body>
+  <h1>Palabras que terminan en "s"</h1>
+  <label>Palabras (separadas por coma): <input type="text" id="palabras" value=""></label>
+  <button onclick="ejecutar()">Filtrar</button>
+  <p id="resultado"></p>
+  <script>
+    function terminanConS(arreglo) {
+      const resultado = [];
+      for (let i = 0; i < arreglo.length; i++) {
+        if (arreglo[i][arreglo[i].length - 1].toLowerCase() === "s") resultado.push(arreglo[i]);
+      }
+      return resultado;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("palabras").value.split(",");
+      document.getElementById("resultado").textContent = "[" + terminanConS(arr) + "]";
+    }
+  </script>
+</body>
+</html>

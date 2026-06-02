@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>31 - Distancia entre strings</title>
+</head>
+<body>
+  <h1>Distancia entre dos strings</h1>
+  <label>String 1: <input type="text" id="str1" value=""></label><br>
+  <label>String 2: <input type="text" id="str2" value=""></label><br>
+  <button onclick="ejecutar()">Calcular</button>
+  <p id="resultado"></p>
+  <script>
+    function distancia(str1, str2) {
+      const maxLen = Math.max(str1.length, str2.length);
+      let diferencias = 0;
+      for (let i = 0; i < maxLen; i++) {
+        if (i >= str1.length || i >= str2.length || str1[i] !== str2[i]) {
+          diferencias++;
+        }
+      }
+      return diferencias;
+    }
+    function ejecutar() {
+      const a = document.getElementById("str1").value;
+      const b = document.getElementById("str2").value;
+      document.getElementById("resultado").textContent = "Distancia: " + distancia(a, b);
+    }
+  </script>
+</body>
+</html>

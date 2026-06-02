@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>12 - Multiplicar arreglo</title>
+</head>
+<body>
+  <h1>Multiplicar arreglo</h1>
+  <label>Números (separados por coma): <input type="text" id="numeros" value=""></label>
+  <button onclick="ejecutar()">Multiplicar</button>
+  <p id="resultado"></p>
+  <script>
+    function multiplicarArreglo(arreglo) {
+      let producto = 1;
+      for (let i = 0; i < arreglo.length; i++) producto *= arreglo[i];
+      return producto;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("numeros").value.split(",").map(Number);
+      document.getElementById("resultado").textContent = "Multiplicación: " + multiplicarArreglo(arr);
+    }
+  </script>
+</body>
+</html>

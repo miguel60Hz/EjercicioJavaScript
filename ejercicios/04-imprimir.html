@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>04 - Imprimir arreglo</title>
+</head>
+<body>
+  <h1>Imprimir arreglo</h1>
+  <p>Abre la consola (F12) para ver el resultado</p>
+  <button onclick="ejecutar()">Ejecutar</button>
+  <pre id="resultado"></pre>
+  <script>
+    function imprimirArreglo(arreglo) {
+      arreglo.forEach(function(e) { console.log(e); });
+      return arreglo.join("\n");
+    }
+    function ejecutar() {
+      const arr = [1, "hola", true, 42, "mundo"];
+      document.getElementById("resultado").textContent = imprimirArreglo(arr);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>17 - Capitalizar cada palabra</title>
+</head>
+<body>
+  <h1>Capitalizar cada palabra</h1>
+  <label>Texto: <input type="text" id="texto" value=""></label>
+  <button onclick="ejecutar()">Capitalizar</button>
+  <p id="resultado"></p>
+  <script>
+    function capitalizarCadaPalabra(str) {
+      const palabras = str.split(" ");
+      for (let i = 0; i < palabras.length; i++) {
+        palabras[i] = palabras[i][0].toUpperCase() + palabras[i].slice(1);
+      }
+      return palabras.join(" ");
+    }
+    function ejecutar() {
+      const t = document.getElementById("texto").value;
+      document.getElementById("resultado").textContent = capitalizarCadaPalabra(t);
+    }
+  </script>
+</body>
+</html>

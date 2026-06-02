@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>09 - Número de aes</title>
+</head>
+<body>
+  <h1>Número de aes</h1>
+  <label>Texto: <input type="text" id="texto" value=""></label>
+  <button onclick="ejecutar()">Contar</button>
+  <p id="resultado"></p>
+  <script>
+    function numeroDeAes(str) {
+      let count = 0;
+      for (let i = 0; i < str.length; i++) {
+        if (str[i] === "a") count++;
+      }
+      return count;
+    }
+    function ejecutar() {
+      const t = document.getElementById("texto").value;
+      document.getElementById("resultado").textContent =
+        'La letra "a" aparece ' + numeroDeAes(t) + ' vez/veces';
+    }
+  </script>
+</body>
+</html>

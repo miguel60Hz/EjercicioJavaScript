@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>19 - Número mínimo</title>
+</head>
+<body>
+  <h1>Encontrar el número mínimo</h1>
+  <label>Números (separados por coma): <input type="text" id="numeros" value=""></label>
+  <button onclick="ejecutar()">Min</button>
+  <p id="resultado"></p>
+  <script>
+    function min(arreglo) {
+      let minimo = arreglo[0];
+      for (let i = 1; i < arreglo.length; i++) {
+        if (arreglo[i] < minimo) minimo = arreglo[i];
+      }
+      return minimo;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("numeros").value.split(",").map(Number);
+      document.getElementById("resultado").textContent = "Mínimo: " + min(arr);
+    }
+  </script>
+</body>
+</html>

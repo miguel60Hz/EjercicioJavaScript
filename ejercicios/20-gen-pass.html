@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>20 - Generar contraseña</title>
+</head>
+<body>
+  <h1>Generar contraseña</h1>
+  <p>Mayúsculas→minúsculas, espacios eliminados, a→4, e→3, i→1, o→0</p>
+  <label>Texto: <input type="text" id="texto" value=""></label>
+  <button onclick="ejecutar()">Generar</button>
+  <p id="resultado"></p>
+  <script>
+    function password(str) {
+      let resultado = "";
+      for (let i = 0; i < str.length; i++) {
+        let c = str[i].toLowerCase();
+        if (c === " ") continue;
+        switch (c) {
+          case "a": c = "4"; break;
+          case "e": c = "3"; break;
+          case "i": c = "1"; break;
+          case "o": c = "0"; break;
+        }
+        resultado += c;
+      }
+      return resultado;
+    }
+    function ejecutar() {
+      const t = document.getElementById("texto").value;
+      document.getElementById("resultado").textContent = password(t);
+    }
+  </script>
+</body>
+</html>

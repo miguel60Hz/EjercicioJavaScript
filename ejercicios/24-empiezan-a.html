@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>24 - Empiezan con A</title>
+</head>
+<body>
+  <h1>Palabras que empiecen por "a"</h1>
+  <label>Palabras (separadas por coma): <input type="text" id="palabras" value=""></label>
+  <button onclick="ejecutar()">Filtrar</button>
+  <p id="resultado"></p>
+  <script>
+    function empiezanConA(arreglo) {
+      const resultado = [];
+      for (let i = 0; i < arreglo.length; i++) {
+        if (arreglo[i][0].toLowerCase() === "a") resultado.push(arreglo[i]);
+      }
+      return resultado;
+    }
+    function ejecutar() {
+      const arr = document.getElementById("palabras").value.split(",");
+      document.getElementById("resultado").textContent = "[" + empiezanConA(arr) + "]";
+    }
+  </script>
+</body>
+</html>

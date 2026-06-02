@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>07 - Contar rango</title>
+</head>
+<body>
+  <h1>Contar rango de números</h1>
+  <label>Inicio: <input type="number" id="inicio" value=""></label>
+  <label>Fin: <input type="number" id="fin" value=""></label>
+  <button onclick="ejecutar()">Contar</button>
+  <p id="resultado"></p>
+  <script>
+    function contarRango(inicio, fin) {
+      let count = 0;
+      for (let i = inicio + 1; i < fin; i++) count++;
+      return count;
+    }
+    function ejecutar() {
+      const a = +document.getElementById("inicio").value;
+      const b = +document.getElementById("fin").value;
+      document.getElementById("resultado").textContent =
+        "Números entre " + a + " y " + b + " (excluyéndolos): " + contarRango(a, b);
+    }
+  </script>
+</body>
+</html>

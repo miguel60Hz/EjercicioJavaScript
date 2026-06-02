@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>05 - Número de Likes</title>
+</head>
+<body>
+  <h1>Número de Likes</h1>
+  <label>Número: <input type="number" id="numero" value="1400"></label>
+  <button onclick="formatear()">Formatear</button>
+  <p id="resultado"></p>
+  <script>
+    function likes(numero) {
+      if (numero < 1000) return String(numero);
+      if (numero < 1000000) return Math.floor(numero / 1000) + "K";
+      return Math.floor(numero / 1000000) + "M";
+    }
+    function formatear() {
+      const n = +document.getElementById("numero").value;
+      document.getElementById("resultado").textContent = likes(n);
+    }
+  </script>
+</body>
+</html>

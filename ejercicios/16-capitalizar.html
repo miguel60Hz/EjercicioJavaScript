@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>16 - Capitalizar palabra</title>
+</head>
+<body>
+  <h1>Capitalizar palabra</h1>
+  <label>Palabra: <input type="text" id="palabra" value=""></label>
+  <button onclick="ejecutar()">Capitalizar</button>
+  <p id="resultado"></p>
+  <script>
+    function capitalizar(str) {
+      return str[0].toUpperCase() + str.slice(1);
+    }
+    function ejecutar() {
+      const p = document.getElementById("palabra").value;
+      document.getElementById("resultado").textContent = capitalizar(p);
+    }
+  </script>
+</body>
+</html>
